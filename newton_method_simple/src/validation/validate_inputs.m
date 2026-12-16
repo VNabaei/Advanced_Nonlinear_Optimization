@@ -1,42 +1,69 @@
 
-function validate_inputs(f, grad_f, hess_f, x0)
-% VALIDATE_INPUTS Validate the main inputs of Newton's method.
+function validate_inputs(f_symbolic, vars, x0)
+% VALIDATE_INPUTS Validate the problem definition for Newton Method.
 %
 % Inputs:
-%   f       : Objective function handle
-%   grad_f  : Gradient function handle
-%   hess_f  : Hessian function handle
-%   x0      : Initial point (vector)
-%
-% This function checks the validity of all required inputs
-% before the optimization algorithm starts.
+%   f_symbolic : Symbolic scalar objective function
+%   vars       : Two distinct symbolic variables
+%   x0         : Initial point containing two finite real values
 
-    %% 1. Validate Function Handles
+    %% 1. Validate Objective Function
 
-    % Check whether all mathematical functions are function handles.
-    function_handles = {f, grad_f, hess_f};
+    if ~isa(f_symbolic, 'sym')
+        error('NewtonMethod:InvalidObjective', ...
+            'The objective function must be a symbolic expression.');
+    end
 
-    for i = 1:length(function_handles)
+    if ~isscalar(f_symbolic)
+        error('NewtonMethod:InvalidObjective', ...
+            'The objective function must be scalar.');
+    end
 
-        if ~isa(function_handles{i}, 'function_handle')
-            error('NewtonMethod:InvalidFunction', ...
-                  'Objective, gradient and Hessian must be function handles.');
+
+    %% 2. Validate Symbolic Variables
+
+    if ~isa(vars, 'sym')
+        error('NewtonMethod:InvalidVariables', ...
+            'The variables must be symbolic.');
+    end
+
+    if numel(vars) ~= 2
+        error('NewtonMethod:InvalidVariables', ...
+            'Exactly two symbolic variables are required.');
+    end
+
+    vars = vars(:);
+
+    if numel(unique(vars)) ~= 2
+        error('NewtonMethod:InvalidVariables', ...
+            'The symbolic variables must be distinct.');
+    end
+
+
+    %% 3. Validate Objective Function Variables
+
+    objective_vars = symvar(f_symbolic);
+
+    for k = 1:numel(objective_vars)
+
+        if ~any(objective_vars(k) == vars)
+            error('NewtonMethod:UndefinedVariable', ...
+                'The objective function contains an undefined variable.');
         end
 
     end
 
-    %% 2. Validate Initial Point
 
-    % Ensure that the initial point is a nonempty numeric vector.
-    if ~isnumeric(x0) || ~isvector(x0) || isempty(x0)
+    %% 4. Validate Initial Point
+
+    if ~isnumeric(x0) || numel(x0) ~= 2
         error('NewtonMethod:InvalidInitialPoint', ...
-              'Initial point must be a nonempty numeric vector.');
+            'The initial point must contain exactly two numeric values.');
     end
 
-    % Ensure that all elements are finite real numbers.
     if ~isreal(x0) || any(~isfinite(x0(:)))
         error('NewtonMethod:InvalidInitialPoint', ...
-              'Initial point must contain finite real values.');
+            'The initial point must contain finite real values.');
     end
 
 end
