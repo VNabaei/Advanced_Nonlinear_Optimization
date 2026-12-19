@@ -1,1 +1,19 @@
-!
+# Generated results and run outputs
+/results/
+
+# MATLAB generated files
+*.asv
+*.m~
+*.mex*
+*.slxc
+slprj/
+
+# MATLAB code generation and cache folders
+codegen/
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~

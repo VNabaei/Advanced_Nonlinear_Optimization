@@ -11,7 +11,7 @@ function analysis = find_critical_points(f_symbolic, vars)
 %
 % Fields:
 %   critical_points    : Numeric matrix; each row is a critical point
-%   gradient           : Symbolic gradient
+%   jacobian           : Symbolic jacobian
 %   symbolic_solutions : Symbolic solutions returned by solve
 %   status             : Analysis status
 %   message            : Description of the analysis result
@@ -19,7 +19,7 @@ function analysis = find_critical_points(f_symbolic, vars)
     %% 1. Initialize Output
 
     analysis.critical_points = zeros(0, 2);
-    analysis.gradient = sym([]);
+    analysis.jacobian = sym([]);
     analysis.symbolic_solutions = struct();
     analysis.status = 'failed';
     analysis.message = 'Critical point analysis has not been completed.';
@@ -47,14 +47,14 @@ function analysis = find_critical_points(f_symbolic, vars)
 
     %% 3. Compute Symbolic Gradient
 
-    gradient_symbolic = jacobian(f_symbolic, vars).';
+    jacobian_symbolic = jacobian(f_symbolic, vars).';
 
-    analysis.gradient = gradient_symbolic;
+    analysis.jacobian = jacobian_symbolic;
 
 
     %% 4. Construct the Critical Point Equations
 
-    equations = gradient_symbolic == 0;
+    equations = jacobian_symbolic == 0;
 
 
     %% 5. Solve the Symbolic System
