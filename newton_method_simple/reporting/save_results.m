@@ -1,4 +1,3 @@
-
 function saved_file = save_results(results, analysis, derivatives, metadata, output_dir)
 % SAVE_RESULTS Save optimization and analysis results in MAT format.
 %

@@ -40,19 +40,24 @@ function validate_inputs(f_symbolic, vars, x0)
     end
 
 
-    %% 3. Validate Objective Function Variables
+  %% 3. Validate Objective Function Variables
 
-    objective_vars = symvar(f_symbolic);
+objective_vars = symvar(char(f_symbolic));
 
-    for k = 1:numel(objective_vars)
+variable_names = cell(numel(vars), 1);
 
-        if ~any(objective_vars(k) == vars)
-            error('NewtonMethod:UndefinedVariable', ...
-                'The objective function contains an undefined variable.');
-        end
+for k = 1:numel(vars)
+    variable_names{k} = char(vars(k));
+end
 
+for k = 1:numel(objective_vars)
+
+    if ~any(strcmp(objective_vars{k}, variable_names))
+        error('NewtonMethod:UndefinedVariable', ...
+            'The objective function contains an undefined variable.');
     end
 
+end
 
     %% 4. Validate Initial Point
 

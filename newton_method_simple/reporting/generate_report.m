@@ -222,9 +222,97 @@ function report_file = generate_report( ...
 
     fprintf(fid, '\n');
 
-    %% 8. Critical Point Analysis
+    %% 8. Analysis of the Descent Property
 
-    fprintf(fid, '5. CRITICAL POINT ANALYSIS\n');
+    fprintf(fid, '5. ANALYSIS OF THE DESCENT PROPERTY\n');
+    fprintf(fid, '----------------------------------------------------\n');
+
+    if isfield(results, 'f_history') && ...
+            isnumeric(results.f_history) && ...
+            isreal(results.f_history) && ...
+            numel(results.f_history) >= 2 && ...
+            all(isfinite(results.f_history(:)))
+
+        objective_history = results.f_history(:);
+
+        objective_changes = diff(objective_history);
+
+        tolerance = 1e-12 * ...
+            max(1, max(abs(objective_history)));
+
+        increasing_steps = find(objective_changes > tolerance);
+
+        if ~isempty(increasing_steps)
+
+            fprintf(fid, ...
+                'Objective function increases were detected.\n\n');
+
+            fprintf(fid, 'Increasing Iteration(s):\n\n');
+
+            for k = 1:numel(increasing_steps)
+
+                iteration = increasing_steps(k);
+
+                fprintf(fid, 'Iteration %d -> %d:\n', ...
+                    iteration - 1, iteration);
+
+                fprintf(fid, '  Previous Objective Value: %.10f\n', ...
+                    objective_history(iteration));
+
+                fprintf(fid, '  New Objective Value:      %.10f\n', ...
+                    objective_history(iteration + 1));
+
+                fprintf(fid, '  Objective Increase:       %.10f\n\n', ...
+                    objective_changes(iteration));
+
+            end
+
+            fprintf(fid, ...
+                ['The optimization results show that the objective ' ...
+                 'function increased during at least one iteration.\n\n']);
+
+            fprintf(fid, ...
+                ['This observation demonstrates that the classical ' ...
+                 'Newton method with a full step does not necessarily ' ...
+                 'decrease the objective function at every iteration.\n\n']);
+
+            fprintf(fid, ...
+                ['Even if the Newton direction is a descent direction, ' ...
+                 'taking a full Newton step may increase the objective ' ...
+                 'function value.\n\n']);
+
+            fprintf(fid, ...
+                ['Therefore, classical Newton method without step-size ' ...
+                 'control, such as line search or damping, is not ' ...
+                 'guaranteed to be a descent method.\n']);
+
+        else
+
+            fprintf(fid, ...
+                ['No significant objective function increase was ' ...
+                 'observed during this execution.\n\n']);
+
+            fprintf(fid, ...
+                ['However, this result does not imply that classical ' ...
+                 'Newton method is guaranteed to be a descent method.\n']);
+
+        end
+
+    else
+
+        fprintf(fid, ...
+            'Objective function history is unavailable or invalid.\n');
+
+        fprintf(fid, ...
+            'The descent property could not be evaluated.\n');
+
+    end
+
+    fprintf(fid, '\n');
+
+    %% 9. Critical Point Analysis
+
+    fprintf(fid, '6. CRITICAL POINT ANALYSIS\n');
     fprintf(fid, '----------------------------------------------------\n');
 
     if isfield(analysis, 'status')
@@ -279,9 +367,9 @@ function report_file = generate_report( ...
 
     fprintf(fid, '\n');
 
-    %% 9. Critical Point Classifications
+    %% 10. Critical Point Classifications
 
-    fprintf(fid, '6. CRITICAL POINT CLASSIFICATIONS\n');
+    fprintf(fid, '7. CRITICAL POINT CLASSIFICATIONS\n');
     fprintf(fid, '----------------------------------------------------\n');
 
     if isfield(analysis, 'classifications') && ...
@@ -329,13 +417,13 @@ function report_file = generate_report( ...
 
     end
 
-    %% 10. Final Report Information
+    %% 11. Final Report Information
 
     fprintf(fid, '\n====================================================\n');
     fprintf(fid, '                 END OF REPORT                     \n');
     fprintf(fid, '====================================================\n');
 
-    %% 11. Close Report File
+    %% 12. Close Report File
 
     clear file_cleanup;
 
@@ -431,4 +519,3 @@ function output = format_value(value)
     end
 
 end
-

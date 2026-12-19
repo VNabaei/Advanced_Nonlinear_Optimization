@@ -251,7 +251,7 @@ function fig = plot_contour(f_handle, results, analysis, options)
     end
 
 
-    %% 9. Calculate Automatic Plot Range
+       %% 9. Calculate Automatic Plot Range
 
     all_points = x_history.';
 
@@ -290,6 +290,18 @@ function fig = plot_contour(f_handle, results, analysis, options)
     x_limits = [x_min - x_padding, x_max + x_padding];
     y_limits = [y_min - y_padding, y_max + y_padding];
 
+
+    % Make the numerical ranges of both axes equal.
+    common_range = max( ...
+        diff(x_limits), diff(y_limits));
+
+    % Preserve the center of each axis.
+    x_center = mean(x_limits);
+    y_center = mean(y_limits);
+
+    % Expand the smaller range to match the larger one.
+    x_limits = x_center + [-0.5, 0.5] * common_range;
+    y_limits = y_center + [-0.5, 0.5] * common_range;
 
     %% 10. Generate Evaluation Grid
 
@@ -536,7 +548,7 @@ function fig = plot_contour(f_handle, results, analysis, options)
     end
 
 
-    %% 19. Format Figure
+      %% 19. Format Figure
 
     xlabel('x_1', 'FontSize', 11);
     ylabel('x_2', 'FontSize', 11);
@@ -547,17 +559,15 @@ function fig = plot_contour(f_handle, results, analysis, options)
     xlim(x_limits);
     ylim(y_limits);
 
+    % Enforce equal numerical scaling on both axes.
+    axis equal;
+
     grid on;
     box on;
 
-    axis equal;
-
     colorbar;
 
-    hold off;
-
-
-    %% 20. Create Legend
+    hold off;    %% 20. Create Legend
 
     legend_handles = [
         path_handle
@@ -570,8 +580,13 @@ function fig = plot_contour(f_handle, results, analysis, options)
         'Optimization Path'
         'Initial Point'
         'Final Point'
-        critical_labels{:}
     };
+
+    % Append critical point labels.
+    legend_labels = [
+        legend_labels
+        critical_labels(:)
+    ];
 
     legend(legend_handles, legend_labels, ...
         'Location', 'best');
