@@ -1,6 +1,6 @@
 function results = newton_method(f, grad_f, hess_f, x0, options)
 % NEWTON_METHOD Classical multivariable Newton optimization method.
-%
+% ?? ??? ??????? ???? ???? ???????? ?????? ?????? ???? ?????
 % Inputs:
 %   f        : Objective function handle
 %   grad_f   : Gradient function handle
@@ -51,15 +51,13 @@ function results = newton_method(f, grad_f, hess_f, x0, options)
 
         % Solve the Newton system.
         if rcond(H) == 0
-            error('NewtonMethod:SingularHessian', ...
-                'The Hessian matrix is singular.');
+            error('NewtonMethod:SingularHessian','The Hessian matrix is singular.');
         end
-
+    %?? ?????? ???????
         y = H \ g_current;
 
         if any(~isfinite(y))
-            error('NewtonMethod:InvalidNewtonStep', ...
-                'The Newton step contains non-finite values.');
+            error('NewtonMethod:InvalidNewtonStep','The Newton step contains non-finite values.');
         end
 
         % Update the solution.
@@ -111,13 +109,11 @@ function results = newton_method(f, grad_f, hess_f, x0, options)
 
 
     %% 6. Set Exit Message
-
+% ???? ???? ???? ? ???????
     if converged
-        results.exit_message = ...
-            'Convergence achieved: gradient norm is below tolerance.';
+        results.exit_message =  'Convergence achieved: gradient norm is below tolerance.';
     else
-        results.exit_message = ...
-            'Maximum number of iterations reached.';
+        results.exit_message ='Maximum number of iterations reached.';
     end
 
 end

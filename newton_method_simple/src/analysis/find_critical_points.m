@@ -28,20 +28,17 @@ function analysis = find_critical_points(f_symbolic, vars)
     %% 2. Validate Basic Inputs
 
     if ~isa(f_symbolic, 'sym') || ~isscalar(f_symbolic)
-        error('NewtonMethod:InvalidObjective', ...
-            'The objective function must be a symbolic scalar.');
+        error('NewtonMethod:InvalidObjective',  'The objective function must be a symbolic scalar.');
     end
 
     if ~isa(vars, 'sym') || numel(vars) ~= 2
-        error('NewtonMethod:InvalidVariables', ...
-            'Exactly two symbolic variables are required.');
+        error('NewtonMethod:InvalidVariables', 'Exactly two symbolic variables are required.');
     end
 
     vars = vars(:).';
 
     if isequal(vars(1), vars(2))
-        error('NewtonMethod:InvalidVariables', ...
-            'The symbolic variables must be distinct.');
+        error('NewtonMethod:InvalidVariables','The symbolic variables must be distinct.');
     end
 
 
@@ -85,8 +82,7 @@ function analysis = find_critical_points(f_symbolic, vars)
     if isempty(solution_x) || isempty(solution_y)
 
         analysis.status = 'no_real_solution';
-        analysis.message = ...
-            'No real critical points were found.';
+        analysis.message =  'No real critical points were found.';
 
         return;
 
@@ -98,8 +94,7 @@ function analysis = find_critical_points(f_symbolic, vars)
     if numel(solution_x) ~= numel(solution_y)
 
         analysis.status = 'incomplete';
-        analysis.message = ...
-            'The symbolic solver returned inconsistent solution dimensions.';
+        analysis.message =  'The symbolic solver returned inconsistent solution dimensions.';
 
         return;
 
@@ -112,8 +107,7 @@ function analysis = find_critical_points(f_symbolic, vars)
 if ~isempty(parameters)
 
     analysis.status = 'infinite_solutions';
-    analysis.message = ...
-        'The critical point set contains free parameters.';
+    analysis.message = 'The critical point set contains free parameters.';
 
     return;
 
@@ -133,8 +127,7 @@ end
         catch
 
             analysis.status = 'incomplete';
-            analysis.message = ...
-                'Some symbolic solutions could not be converted to numeric values.';
+            analysis.message ='Some symbolic solutions could not be converted to numeric values.';
 
             return;
 
@@ -165,14 +158,12 @@ end
     if isempty(critical_points)
 
         analysis.status = 'no_real_solution';
-        analysis.message = ...
-            'The system has no finite real critical points.';
+        analysis.message =  'The system has no finite real critical points.';
 
     else
 
         analysis.status = 'success';
-        analysis.message = ...
-            'Real critical points were successfully identified.';
+        analysis.message = 'Real critical points were successfully identified.';
 
     end
 

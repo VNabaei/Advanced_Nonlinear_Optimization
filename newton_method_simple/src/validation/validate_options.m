@@ -10,8 +10,7 @@ function options = validate_options(options)
     %% 1. Validate Structure
 
     if ~isstruct(options)
-        error('NewtonMethod:InvalidOptions', ...
-            'Algorithm options must be a structure.');
+        error('NewtonMethod:InvalidOptions', 'Algorithm options must be a structure.');
     end
 
 
@@ -24,8 +23,7 @@ function options = validate_options(options)
             ~isfinite(options.tolerance) || ...
             options.tolerance <= 0
 
-        error('NewtonMethod:InvalidTolerance', ...
-            'Tolerance must be a positive finite real scalar.');
+        error('NewtonMethod:InvalidTolerance', 'Tolerance must be a positive finite real scalar.');
     end
 
 
@@ -39,8 +37,7 @@ function options = validate_options(options)
             options.max_iterations <= 0 || ...
             options.max_iterations ~= floor(options.max_iterations)
 
-        error('NewtonMethod:InvalidMaxIterations', ...
-            'Maximum iterations must be a positive integer.');
+        error('NewtonMethod:InvalidMaxIterations', 'Maximum iterations must be a positive integer.');
     end
 
 end

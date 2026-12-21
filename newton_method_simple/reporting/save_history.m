@@ -25,18 +25,15 @@ function saved_files = save_history(results, output_dir)
     %% 1. Validate Inputs
 
     if nargin < 2
-        error('SaveHistory:NotEnoughInputs', ...
-            'Results and output directory are required.');
+        error('SaveHistory:NotEnoughInputs', 'Results and output directory are required.');
     end
 
     if ~isstruct(results) || ~isscalar(results)
-        error('SaveHistory:InvalidResults', ...
-            'Results must be a scalar structure.');
+        error('SaveHistory:InvalidResults', 'Results must be a scalar structure.');
     end
 
     if ~ischar(output_dir) || isempty(output_dir)
-        error('SaveHistory:InvalidOutputDirectory', ...
-            'Output directory must be a non-empty character vector.');
+        error('SaveHistory:InvalidOutputDirectory', 'Output directory must be a non-empty character vector.');
     end
 
     %% 2. Validate Required Fields
@@ -52,9 +49,7 @@ function saved_files = save_history(results, output_dir)
 
         if ~isfield(results, required_fields{k})
 
-            error('SaveHistory:MissingField', ...
-                'Missing results field: %s', ...
-                required_fields{k});
+            error('SaveHistory:MissingField', 'Missing results field: %s',required_fields{k});
 
         end
 
@@ -75,8 +70,7 @@ function saved_files = save_history(results, output_dir)
             isempty(x_history) || ...
             any(~isfinite(x_history(:)))
 
-        error('SaveHistory:InvalidXHistory', ...
-            'X history must contain finite real numeric values.');
+        error('SaveHistory:InvalidXHistory', 'X history must contain finite real numeric values.');
 
     end
 
@@ -85,8 +79,7 @@ function saved_files = save_history(results, output_dir)
             isempty(f_history) || ...
             any(~isfinite(f_history))
 
-        error('SaveHistory:InvalidObjectiveHistory', ...
-            'Objective history must contain finite real values.');
+        error('SaveHistory:InvalidObjectiveHistory', 'Objective history must contain finite real values.');
 
     end
 
@@ -96,8 +89,7 @@ function saved_files = save_history(results, output_dir)
             any(~isfinite(grad_norm_history)) || ...
             any(grad_norm_history < 0)
 
-        error('SaveHistory:InvalidGradientHistory', ...
-            'Gradient norm history must contain finite non-negative values.');
+        error('SaveHistory:InvalidGradientHistory', 'Gradient norm history must contain finite non-negative values.');
 
     end
 
@@ -108,8 +100,7 @@ function saved_files = save_history(results, output_dir)
             iterations < 0 || ...
             iterations ~= floor(iterations)
 
-        error('SaveHistory:InvalidIterations', ...
-            'Iterations must be a non-negative integer.');
+        error('SaveHistory:InvalidIterations', 'Iterations must be a non-negative integer.');
 
     end
 
@@ -121,8 +112,7 @@ function saved_files = save_history(results, output_dir)
             numel(f_history) ~= number_of_records || ...
             numel(grad_norm_history) ~= number_of_records
 
-        error('SaveHistory:InconsistentHistory', ...
-            'All history arrays must contain iterations + 1 records.');
+        error('SaveHistory:InconsistentHistory',  'All history arrays must contain iterations + 1 records.');
 
     end
 
@@ -133,8 +123,7 @@ function saved_files = save_history(results, output_dir)
         [success, message] = mkdir(output_dir);
 
         if ~success
-            error('SaveHistory:DirectoryCreationFailed', ...
-                'Could not create output directory: %s', message);
+            error('SaveHistory:DirectoryCreationFailed', 'Could not create output directory: %s', message);
         end
 
     end
@@ -156,8 +145,7 @@ function saved_files = save_history(results, output_dir)
 
     catch ME
 
-        error('SaveHistory:MATFileError', ...
-            'Failed to save MAT file: %s', ME.message);
+        error('SaveHistory:MATFileError',  'Failed to save MAT file: %s', ME.message);
 
     end
 
@@ -173,17 +161,13 @@ function saved_files = save_history(results, output_dir)
         variable_names{k} = sprintf('x%d', k);
     end
 
-    iteration_table = table(iteration_indices, ...
-        'VariableNames', {'iteration'});
+    iteration_table = table(iteration_indices, 'VariableNames', {'iteration'});
 
-    x_table = array2table(x_history.', ...
-        'VariableNames', variable_names);
+    x_table = array2table(x_history.',  'VariableNames', variable_names);
 
-    objective_table = table(f_history.', ...
-        'VariableNames', {'objective_value'});
+    objective_table = table(f_history.',  'VariableNames', {'objective_value'});
 
-    gradient_table = table(grad_norm_history.', ...
-        'VariableNames', {'gradient_norm'});
+    gradient_table = table(grad_norm_history.',  'VariableNames', {'gradient_norm'});
 
     history_table = [
         iteration_table, ...
@@ -202,8 +186,7 @@ function saved_files = save_history(results, output_dir)
 
     catch ME
 
-        error('SaveHistory:CSVFileError', ...
-            'Failed to save CSV file: %s', ME.message);
+        error('SaveHistory:CSVFileError', 'Failed to save CSV file: %s', ME.message);
 
     end
 

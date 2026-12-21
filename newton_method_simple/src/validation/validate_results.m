@@ -10,8 +10,7 @@ function validate_results(results)
     %% 1. Validate Results Structure
 
     if ~isstruct(results)
-        error('NewtonMethod:InvalidResults', ...
-            'Results must be a structure.');
+        error('NewtonMethod:InvalidResults','Results must be a structure.');
     end
 
 
@@ -30,8 +29,7 @@ function validate_results(results)
     for k = 1:numel(required_fields)
 
         if ~isfield(results, required_fields{k})
-            error('NewtonMethod:MissingResultField', ...
-                'Missing required result field: %s.', ...
+            error('NewtonMethod:MissingResultField','Missing required result field: %s.', ...
                 required_fields{k});
         end
 
@@ -45,8 +43,7 @@ function validate_results(results)
             ~isreal(results.x_final) || ...
             any(~isfinite(results.x_final(:)))
 
-        error('NewtonMethod:InvalidFinalPoint', ...
-            'Final point must contain two finite real numeric values.');
+        error('NewtonMethod:InvalidFinalPoint', 'Final point must contain two finite real numeric values.');
     end
 
 
@@ -57,8 +54,7 @@ function validate_results(results)
             ~isreal(results.f_final) || ...
             ~isfinite(results.f_final)
 
-        error('NewtonMethod:InvalidFinalValue', ...
-            'Final objective value must be a finite real scalar.');
+        error('NewtonMethod:InvalidFinalValue', 'Final objective value must be a finite real scalar.');
     end
 
 
@@ -71,8 +67,7 @@ function validate_results(results)
             results.iterations < 0 || ...
             results.iterations ~= floor(results.iterations)
 
-        error('NewtonMethod:InvalidIterationCount', ...
-            'Iteration count must be a nonnegative integer.');
+        error('NewtonMethod:InvalidIterationCount', 'Iteration count must be a nonnegative integer.');
     end
 
 
@@ -81,8 +76,7 @@ function validate_results(results)
     if ~islogical(results.converged) || ...
             ~isscalar(results.converged)
 
-        error('NewtonMethod:InvalidConvergenceStatus', ...
-            'Convergence status must be a logical scalar.');
+        error('NewtonMethod:InvalidConvergenceStatus', 'Convergence status must be a logical scalar.');
     end
 
 
@@ -94,8 +88,7 @@ function validate_results(results)
             any(~isfinite(results.x_history(:))) || ...
             ~isreal(results.x_history)
 
-        error('NewtonMethod:InvalidPointHistory', ...
-            'Point history must be a finite real 2-by-N numeric matrix.');
+        error('NewtonMethod:InvalidPointHistory', 'Point history must be a finite real 2-by-N numeric matrix.');
     end
 
 
@@ -107,8 +100,7 @@ function validate_results(results)
             ~isreal(results.f_history) || ...
             any(~isfinite(results.f_history(:)))
 
-        error('NewtonMethod:InvalidObjectiveHistory', ...
-            'Objective history must contain N finite real values.');
+        error('NewtonMethod:InvalidObjectiveHistory', 'Objective history must contain N finite real values.');
     end
 
 
@@ -119,30 +111,26 @@ function validate_results(results)
             any(~isfinite(results.grad_norm_history(:))) || ...
             any(results.grad_norm_history(:) < 0)
 
-        error('NewtonMethod:InvalidGradientHistory', ...
-            'Gradient norm history must contain N finite nonnegative values.');
+        error('NewtonMethod:InvalidGradientHistory',  'Gradient norm history must contain N finite nonnegative values.');
     end
 
 
     %% 8. Validate Iteration and History Consistency
 
     if history_length ~= results.iterations + 1
-        error('NewtonMethod:InconsistentHistory', ...
-            'History length must equal iterations plus one.');
+        error('NewtonMethod:InconsistentHistory','History length must equal iterations plus one.');
     end
 
 
     %% 9. Validate Final Results Consistency
 
     if ~isequal(results.x_final(:), results.x_history(:, end))
-        error('NewtonMethod:InconsistentFinalPoint', ...
-            'Final point does not match the last point in history.');
+        error('NewtonMethod:InconsistentFinalPoint', 'Final point does not match the last point in history.');
     end
 
 
     if results.f_final ~= results.f_history(end)
-        error('NewtonMethod:InconsistentFinalValue', ...
-            'Final objective value does not match the last history value.');
+        error('NewtonMethod:InconsistentFinalValue','Final objective value does not match the last history value.');
     end
 
 end

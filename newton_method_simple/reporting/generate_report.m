@@ -22,8 +22,7 @@ function report_file = generate_report( ...
     %% 1. Validate Inputs
 
     if nargin ~= 5
-        error('GenerateReport:InvalidNumberOfInputs', ...
-            'Exactly five input arguments are required.');
+        error('GenerateReport:InvalidNumberOfInputs', 'Exactly five input arguments are required.');
     end
 
     input_structures = {
@@ -41,8 +40,7 @@ function report_file = generate_report( ...
         if ~isstruct(current_structure) || ...
                 ~isscalar(current_structure)
 
-            error('GenerateReport:InvalidInputStructure', ...
-                '%s must be a scalar structure.', current_name);
+            error('GenerateReport:InvalidInputStructure', '%s must be a scalar structure.', current_name);
 
         end
 
@@ -50,15 +48,13 @@ function report_file = generate_report( ...
 
     if ~ischar(output_dir) || isempty(output_dir)
 
-        error('GenerateReport:InvalidOutputDirectory', ...
-            'Output directory must be a non-empty character vector.');
+        error('GenerateReport:InvalidOutputDirectory', 'Output directory must be a non-empty character vector.');
 
     end
 
     if ~exist(output_dir, 'dir')
 
-        error('GenerateReport:DirectoryNotFound', ...
-            'Output directory does not exist: %s', output_dir);
+        error('GenerateReport:DirectoryNotFound', 'Output directory does not exist: %s', output_dir);
 
     end
 
@@ -70,8 +66,7 @@ function report_file = generate_report( ...
 
     if fid == -1
 
-        error('GenerateReport:FileOpenError', ...
-            'Could not open report file for writing.');
+        error('GenerateReport:FileOpenError', 'Could not open report file for writing.');
 
     end
 
@@ -244,8 +239,7 @@ function report_file = generate_report( ...
 
         if ~isempty(increasing_steps)
 
-            fprintf(fid, ...
-                'Objective function increases were detected.\n\n');
+            fprintf(fid, 'Objective function increases were detected.\n\n');
 
             fprintf(fid, 'Increasing Iteration(s):\n\n');
 
@@ -253,23 +247,18 @@ function report_file = generate_report( ...
 
                 iteration = increasing_steps(k);
 
-                fprintf(fid, 'Iteration %d -> %d:\n', ...
-                    iteration - 1, iteration);
+                fprintf(fid, 'Iteration %d -> %d:\n', iteration - 1, iteration);
 
-                fprintf(fid, '  Previous Objective Value: %.10f\n', ...
-                    objective_history(iteration));
+                fprintf(fid, '  Previous Objective Value: %.10f\n',  objective_history(iteration));
 
-                fprintf(fid, '  New Objective Value:      %.10f\n', ...
-                    objective_history(iteration + 1));
+                fprintf(fid, '  New Objective Value:      %.10f\n', objective_history(iteration + 1));
 
-                fprintf(fid, '  Objective Increase:       %.10f\n\n', ...
-                    objective_changes(iteration));
+                fprintf(fid, '  Objective Increase:       %.10f\n\n', objective_changes(iteration));
 
             end
 
             fprintf(fid, ...
-                ['The optimization results show that the objective ' ...
-                 'function increased during at least one iteration.\n\n']);
+                ['The optimization results show that the objective ' 'function increased during at least one iteration.\n\n']);
 
             fprintf(fid, ...
                 ['This observation demonstrates that the classical ' ...
@@ -300,11 +289,9 @@ function report_file = generate_report( ...
 
     else
 
-        fprintf(fid, ...
-            'Objective function history is unavailable or invalid.\n');
+        fprintf(fid, 'Objective function history is unavailable or invalid.\n');
 
-        fprintf(fid, ...
-            'The descent property could not be evaluated.\n');
+        fprintf(fid, 'The descent property could not be evaluated.\n');
 
     end
 

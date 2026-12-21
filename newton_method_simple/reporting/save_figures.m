@@ -19,29 +19,25 @@ function [saved_files, save_errors] = ...
 
     if ~iscell(figures) || ~iscell(figure_names)
 
-        error('Reporting:InvalidFigureInputs', ...
-            'Figures and figure names must be cell arrays.');
+        error('Reporting:InvalidFigureInputs','Figures and figure names must be cell arrays.');
 
     end
 
     if numel(figures) ~= numel(figure_names)
 
-        error('Reporting:FigureCountMismatch', ...
-            'Figures and figure names must have equal lengths.');
+        error('Reporting:FigureCountMismatch', 'Figures and figure names must have equal lengths.');
 
     end
 
     if ~ischar(output_dir) || isempty(output_dir)
 
-        error('Reporting:InvalidOutputDirectory', ...
-            'Output directory must be a nonempty character vector.');
+        error('Reporting:InvalidOutputDirectory', 'Output directory must be a nonempty character vector.');
 
     end
 
     if ~exist(output_dir, 'dir')
 
-        error('Reporting:MissingOutputDirectory', ...
-            'Output directory does not exist: %s', output_dir);
+        error('Reporting:MissingOutputDirectory',   'Output directory does not exist: %s', output_dir);
 
     end
 
@@ -61,8 +57,7 @@ function [saved_files, save_errors] = ...
 
         if ~ischar(current_name) || isempty(current_name)
 
-            save_errors{end + 1} = ...
-                sprintf('Invalid figure name at index %d.', k);
+            save_errors{end + 1} =sprintf('Invalid figure name at index %d.', k);
 
             continue;
 
@@ -70,8 +65,7 @@ function [saved_files, save_errors] = ...
 
         if ~isvarname(current_name)
 
-            save_errors{end + 1} = ...
-                sprintf('Invalid figure name: %s.', current_name);
+            save_errors{end + 1} = sprintf('Invalid figure name: %s.', current_name);
 
             continue;
 
@@ -79,16 +73,14 @@ function [saved_files, save_errors] = ...
 
         if isempty(current_figure) || ~ishandle(current_figure)
 
-            save_errors{end + 1} = ...
-                sprintf('Invalid figure handle: %s.', current_name);
+            save_errors{end + 1} = sprintf('Invalid figure handle: %s.', current_name);
 
             continue;
 
         end
 
 
-        file_path = fullfile( ...
-            output_dir, [current_name '.png']);
+        file_path = fullfile(output_dir, [current_name '.png']);
 
 
         try
@@ -101,8 +93,7 @@ function [saved_files, save_errors] = ...
 
             saved_files.(current_name) = '';
 
-            save_errors{end + 1} = ...
-                sprintf('%s: %s', current_name, ME.message);
+            save_errors{end + 1} =sprintf('%s: %s', current_name, ME.message);
 
         end
 

@@ -10,7 +10,7 @@ function config = config()
     config.algorithm.tolerance = 1e-3;
     config.algorithm.max_iterations = 200;
 
-    %% Execution Settings
+    %% Execution
 
     config.execution.verbose = true;
 
