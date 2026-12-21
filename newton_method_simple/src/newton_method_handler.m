@@ -1,7 +1,7 @@
 
 function results = newton_method_handler(f_symbolic, vars, x0)
 % NEWTON_METHOD_HANDLER Manage the complete Newton optimization workflow.
-%
+%??? ???? ????? ????? ?????? ?? ????? ?? ???
 % Inputs:
 %   f_symbolic : Symbolic objective function
 %   vars       : Symbolic variables (two variables)
@@ -12,9 +12,8 @@ function results = newton_method_handler(f_symbolic, vars, x0)
 %                derivatives, critical point analysis, and output paths.
 
     %% 1. Load Configuration
-
+% ???????? ???????
     settings = config();
-
 
     %% 2. Input Validation
 
@@ -26,33 +25,27 @@ function results = newton_method_handler(f_symbolic, vars, x0)
 
 
     %% 3. Compute Derivatives
-
-    [f_handle, grad_f, hess_f, derivatives] = ...
-        compute_derivatives(f_symbolic, vars);
+    % ?????? ????? ??????? ? ?????
+    [f_handle, grad_f, hess_f, derivatives] =  compute_derivatives(f_symbolic, vars);
 
     % Provide a gradient alias for reporting compatibility.
     derivatives.gradient = derivatives.jacobian;
 
 
     %% 4. Run Newton Method
-
-    results = newton_method( ...
-        f_handle, grad_f, hess_f, x0, algorithm_options);
+% ????? ???? ???????? (?????? ??????)
+    results = newton_method(  f_handle, grad_f, hess_f, x0, algorithm_options);
 
 
     %% 5. Validate Algorithm Results
 
     validate_results(results);
-
-
     %% 6. Critical Point Analysis
 
     analysis = find_critical_points(f_symbolic, vars);
 
     analysis = classify_critical_points( ...
         analysis, derivatives.hessian, vars);
-
-
     %% 7. Combine Results
 
     results.problem.objective = f_symbolic;
@@ -64,7 +57,7 @@ function results = newton_method_handler(f_symbolic, vars, x0)
 
 
     %% 8. Prepare Run Metadata
-
+% ????? ????? ???? ?? ????
     run_timestamp = datestr(now, 'yyyymmdd_HHMMSSFFF');
 
     metadata.execution_timestamp = run_timestamp;
@@ -98,15 +91,13 @@ function results = newton_method_handler(f_symbolic, vars, x0)
     [status, message] = mkdir(data_dir);
 
     if ~status
-        error('NewtonMethod:DirectoryCreationFailed', ...
-            'Could not create data directory: %s', message);
+        error('NewtonMethod:DirectoryCreationFailed',  'Could not create data directory: %s', message);
     end
 
     [status, message] = mkdir(figures_dir);
 
     if ~status
-        error('NewtonMethod:DirectoryCreationFailed', ...
-            'Could not create figures directory: %s', message);
+        error('NewtonMethod:DirectoryCreationFailed', 'Could not create figures directory: %s', message);
     end
 
     % Store output directory.

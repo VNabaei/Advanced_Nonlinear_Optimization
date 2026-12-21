@@ -24,12 +24,12 @@ function fig = plot_convergence(results, options)
 %   - Zero gradient norms are replaced by a small positive display value
 %     because logarithmic plots cannot display zero.
 %   - Saving figures is handled by the Reporting module.
-
+%%
+%%Validation section
     %% 1. Validate Results
 
     if nargin < 1 || ~isstruct(results)
-        error('PlotConvergence:InvalidResults', ...
-            'The results input must be a structure.');
+        error('PlotConvergence:InvalidResults', 'The results input must be a structure.');
     end
 
     required_fields = {
@@ -42,9 +42,7 @@ function fig = plot_convergence(results, options)
     for k = 1:numel(required_fields)
 
         if ~isfield(results, required_fields{k})
-            error('PlotConvergence:MissingField', ...
-                'Missing results field: %s', ...
-                required_fields{k});
+            error('PlotConvergence:MissingField', 'Missing results field: %s', required_fields{k});
         end
 
     end
@@ -56,8 +54,7 @@ function fig = plot_convergence(results, options)
     end
 
     if ~isstruct(options)
-        error('PlotConvergence:InvalidOptions', ...
-            'Options must be a structure.');
+        error('PlotConvergence:InvalidOptions', 'Options must be a structure.');
     end
 
     if ~isfield(options, 'figure_visible')
@@ -67,8 +64,7 @@ function fig = plot_convergence(results, options)
     if ~ischar(options.figure_visible) || ...
             ~any(strcmp(options.figure_visible, {'on', 'off'}))
 
-        error('PlotConvergence:InvalidVisibility', ...
-            'figure_visible must be either ''on'' or ''off''.');
+        error('PlotConvergence:InvalidVisibility','figure_visible must be either ''on'' or ''off''.');
 
     end
 
@@ -84,15 +80,13 @@ function fig = plot_convergence(results, options)
 
     if isempty(f_history) || isempty(grad_norm_history)
 
-        error('PlotConvergence:EmptyHistory', ...
-            'History vectors must not be empty.');
+        error('PlotConvergence:EmptyHistory', 'History vectors must not be empty.');
 
     end
 
     if numel(f_history) ~= numel(grad_norm_history)
 
-        error('PlotConvergence:HistorySizeMismatch', ...
-            'Objective and gradient histories must have equal lengths.');
+        error('PlotConvergence:HistorySizeMismatch','Objective and gradient histories must have equal lengths.');
 
     end
 
@@ -100,8 +94,7 @@ function fig = plot_convergence(results, options)
             ~isreal(f_history) || ...
             any(~isfinite(f_history))
 
-        error('PlotConvergence:InvalidObjectiveHistory', ...
-            'Objective history must contain finite real values.');
+        error('PlotConvergence:InvalidObjectiveHistory',  'Objective history must contain finite real values.');
 
     end
 
@@ -110,8 +103,7 @@ function fig = plot_convergence(results, options)
             any(~isfinite(grad_norm_history)) || ...
             any(grad_norm_history < 0)
 
-        error('PlotConvergence:InvalidGradientHistory', ...
-            'Gradient norm history must contain finite non-negative values.');
+        error('PlotConvergence:InvalidGradientHistory',  'Gradient norm history must contain finite non-negative values.');
 
     end
 
@@ -121,22 +113,19 @@ function fig = plot_convergence(results, options)
             iterations < 0 || ...
             iterations ~= floor(iterations)
 
-        error('PlotConvergence:InvalidIterations', ...
-            'Iterations must be a non-negative integer.');
+        error('PlotConvergence:InvalidIterations',  'Iterations must be a non-negative integer.');
 
     end
 
     if ~islogical(converged) || ~isscalar(converged)
 
-        error('PlotConvergence:InvalidConvergenceStatus', ...
-            'Converged must be a logical scalar.');
+        error('PlotConvergence:InvalidConvergenceStatus',  'Converged must be a logical scalar.');
 
     end
 
     if numel(f_history) ~= iterations + 1
 
-        error('PlotConvergence:InconsistentIterations', ...
-            'History length must equal iterations + 1.');
+        error('PlotConvergence:InconsistentIterations', 'History length must equal iterations + 1.');
 
     end
 

@@ -31,8 +31,10 @@ function fig = plot_contour(f_handle, results, analysis, options)
 % MATLAB compatibility:
 %   MATLAB R2018b or newer.
 
+%%
+%%Error Control Section
     %% 1. Validate Function Handle
-
+%???? ???? ??? ?????
     if ~isa(f_handle, 'function_handle')
         error('Visualization:InvalidFunctionHandle', ...
             'The objective function must be a function handle.');
@@ -40,12 +42,9 @@ function fig = plot_contour(f_handle, results, analysis, options)
 
 
     %% 2. Validate Results Structure
-
+%????  ?????? result
     if ~isstruct(results) || ~isscalar(results)
-
-        error('Visualization:InvalidResults', ...
-            'Results must be a scalar structure.');
-
+        error('Visualization:InvalidResults','Results must be a scalar structure.');
     end
 
     required_fields = {
@@ -54,22 +53,19 @@ function fig = plot_contour(f_handle, results, analysis, options)
         'iterations'
         'converged'
     };
-
+%???? ???? ??? result  ?? ???? ???? ????
     for k = 1:numel(required_fields)
 
         if ~isfield(results, required_fields{k})
 
-            error('Visualization:MissingResultField', ...
-                'Missing required result field: %s.', ...
-                required_fields{k});
-
+            error('Visualization:MissingResultField','Missing required result field: %s.',required_fields{k});
         end
 
     end
 
 
     %% 3. Validate Optimization History
-
+%???? ????? ????? x_history
     x_history = results.x_history;
 
     if ~isnumeric(x_history) || ...
@@ -78,14 +74,13 @@ function fig = plot_contour(f_handle, results, analysis, options)
             ~isreal(x_history) || ...
             any(~isfinite(x_history(:)))
 
-        error('Visualization:InvalidHistory', ...
-            'Point history must be a finite real 2-by-N matrix.');
+        error('Visualization:InvalidHistory','Point history must be a finite real 2-by-N matrix.');
 
     end
 
 
     %% 4. Validate Final Point
-
+%???? ????? ??? x
     x_final = results.x_final;
 
     if ~isnumeric(x_final) || ...
@@ -93,8 +88,7 @@ function fig = plot_contour(f_handle, results, analysis, options)
             ~isreal(x_final) || ...
             any(~isfinite(x_final(:)))
 
-        error('Visualization:InvalidFinalPoint', ...
-            'Final point must contain two finite real values.');
+        error('Visualization:InvalidFinalPoint', 'Final point must contain two finite real values.');
 
     end
 
@@ -102,7 +96,7 @@ function fig = plot_contour(f_handle, results, analysis, options)
 
 
     %% 5. Validate Iteration Information
-
+% ???? ????? ????? ????????
     if ~isnumeric(results.iterations) || ...
             ~isscalar(results.iterations) || ...
             ~isreal(results.iterations) || ...
@@ -110,16 +104,14 @@ function fig = plot_contour(f_handle, results, analysis, options)
             results.iterations < 0 || ...
             results.iterations ~= floor(results.iterations)
 
-        error('Visualization:InvalidIterations', ...
-            'Iteration count must be a nonnegative integer.');
+        error('Visualization:InvalidIterations', 'Iteration count must be a nonnegative integer.');
 
     end
 
     if ~islogical(results.converged) || ...
             ~isscalar(results.converged)
 
-        error('Visualization:InvalidConvergenceStatus', ...
-            'Convergence status must be a logical scalar.');
+        error('Visualization:InvalidConvergenceStatus','Convergence status must be a logical scalar.');
 
     end
 
@@ -132,15 +124,13 @@ function fig = plot_contour(f_handle, results, analysis, options)
 
     if ~isstruct(analysis) || ~isscalar(analysis)
 
-        error('Visualization:InvalidAnalysis', ...
-            'Analysis must be a scalar structure.');
+        error('Visualization:InvalidAnalysis', 'Analysis must be a scalar structure.');
 
     end
 
     critical_points = zeros(0, 2);
 
-    if isfield(analysis, 'critical_points') && ...
-            ~isempty(analysis.critical_points)
+    if isfield(analysis, 'critical_points') &&  ~isempty(analysis.critical_points)
 
         critical_points = analysis.critical_points;
 
@@ -149,8 +139,7 @@ function fig = plot_contour(f_handle, results, analysis, options)
                 ~isreal(critical_points) || ...
                 any(~isfinite(critical_points(:)))
 
-            error('Visualization:InvalidCriticalPoints', ...
-                'Critical points must be finite real N-by-2 values.');
+            error('Visualization:InvalidCriticalPoints',  'Critical points must be finite real N-by-2 values.');
 
         end
 
@@ -158,6 +147,8 @@ function fig = plot_contour(f_handle, results, analysis, options)
 
 
     %% 7. Set Default Visualization Options
+
+%????? ??????? ????
 
     default_options.grid_size = 100;
     default_options.padding_ratio = 0.15;
@@ -176,8 +167,7 @@ function fig = plot_contour(f_handle, results, analysis, options)
 
     if ~isstruct(options) || ~isscalar(options)
 
-        error('Visualization:InvalidOptions', ...
-            'Visualization options must be a scalar structure.');
+        error('Visualization:InvalidOptions','Visualization options must be a scalar structure.');
 
     end
 
@@ -204,8 +194,7 @@ function fig = plot_contour(f_handle, results, analysis, options)
             options.grid_size < 2 || ...
             options.grid_size ~= floor(options.grid_size)
 
-        error('Visualization:InvalidGridSize', ...
-            'Grid size must be an integer greater than or equal to 2.');
+        error('Visualization:InvalidGridSize',  'Grid size must be an integer greater than or equal to 2.');
 
     end
 
@@ -217,8 +206,7 @@ function fig = plot_contour(f_handle, results, analysis, options)
             ~isfinite(options.padding_ratio) || ...
             options.padding_ratio < 0
 
-        error('Visualization:InvalidPaddingRatio', ...
-            'Padding ratio must be a nonnegative finite scalar.');
+        error('Visualization:InvalidPaddingRatio','Padding ratio must be a nonnegative finite scalar.');
 
     end
 
@@ -227,16 +215,14 @@ function fig = plot_contour(f_handle, results, analysis, options)
     if ~islogical(options.show_iteration_numbers) || ...
             ~isscalar(options.show_iteration_numbers)
 
-        error('Visualization:InvalidDisplayOption', ...
-            'show_iteration_numbers must be a logical scalar.');
+        error('Visualization:InvalidDisplayOption', 'show_iteration_numbers must be a logical scalar.');
 
     end
 
     if ~islogical(options.show_critical_labels) || ...
             ~isscalar(options.show_critical_labels)
 
-        error('Visualization:InvalidDisplayOption', ...
-            'show_critical_labels must be a logical scalar.');
+        error('Visualization:InvalidDisplayOption','show_critical_labels must be a logical scalar.');
 
     end
 
@@ -245,12 +231,11 @@ function fig = plot_contour(f_handle, results, analysis, options)
     if ~ischar(options.figure_visible) || ...
             ~any(strcmp(options.figure_visible, {'on', 'off'}))
 
-        error('Visualization:InvalidFigureVisibility', ...
-            'figure_visible must be either on or off.');
+        error('Visualization:InvalidFigureVisibility',  'figure_visible must be either on or off.');
 
     end
 
-
+%% plotting
        %% 9. Calculate Automatic Plot Range
 
     all_points = x_history.';
@@ -305,11 +290,9 @@ function fig = plot_contour(f_handle, results, analysis, options)
 
     %% 10. Generate Evaluation Grid
 
-    x_values = linspace( ...
-        x_limits(1), x_limits(2), options.grid_size);
+    x_values = linspace(  x_limits(1), x_limits(2), options.grid_size);
 
-    y_values = linspace( ...
-        y_limits(1), y_limits(2), options.grid_size);
+    y_values = linspace( y_limits(1), y_limits(2), options.grid_size);
 
     [X, Y] = meshgrid(x_values, y_values);
 
@@ -349,8 +332,7 @@ function fig = plot_contour(f_handle, results, analysis, options)
     % Check whether the grid contains valid function values.
     if all(isnan(Z(:)))
 
-        error('Visualization:InvalidFunctionEvaluation', ...
-            'The objective function could not be evaluated on the grid.');
+        error('Visualization:InvalidFunctionEvaluation',  'The objective function could not be evaluated on the grid.');
 
     end
 
@@ -364,8 +346,7 @@ function fig = plot_contour(f_handle, results, analysis, options)
 
     %% 13. Plot Contour Lines
 
-    contour(X, Y, Z, 20, ...
-        'LineWidth', 1);
+    contour(X, Y, Z, 20,  'LineWidth', 1);
 
 
     %% 14. Plot Optimization Path

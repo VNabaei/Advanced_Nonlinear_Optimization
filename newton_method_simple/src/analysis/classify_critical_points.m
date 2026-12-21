@@ -21,8 +21,7 @@ function analysis = classify_critical_points(analysis, hessian_symbolic, vars)
             ~isfield(analysis, 'status') || ...
             ~isfield(analysis, 'critical_points')
 
-        error('NewtonMethod:InvalidAnalysis', ...
-            'A valid critical point analysis structure is required.');
+        error('NewtonMethod:InvalidAnalysis', 'A valid critical point analysis structure is required.');
     end
 
 
@@ -39,8 +38,7 @@ function analysis = classify_critical_points(analysis, hessian_symbolic, vars)
 
     analysis.classification_status = 'failed';
 
-    analysis.classification_message = ...
-        'Critical point classification has not been completed.';
+    analysis.classification_message ='Critical point classification has not been completed.';
 
 
     %% 3. Validate Hessian
@@ -57,16 +55,14 @@ function analysis = classify_critical_points(analysis, hessian_symbolic, vars)
 
     if ~isa(vars, 'sym') || numel(vars) ~= 2
 
-        error('NewtonMethod:InvalidVariables', ...
-            'Exactly two symbolic variables are required.');
+        error('NewtonMethod:InvalidVariables', 'Exactly two symbolic variables are required.');
     end
 
     vars = vars(:).';
 
     if isequal(vars(1), vars(2))
 
-        error('NewtonMethod:InvalidVariables', ...
-            'The symbolic variables must be distinct.');
+        error('NewtonMethod:InvalidVariables', 'The symbolic variables must be distinct.');
     end
 
 
@@ -77,8 +73,7 @@ function analysis = classify_critical_points(analysis, hessian_symbolic, vars)
 
         analysis.classification_status = 'not_applicable';
 
-        analysis.classification_message = ...
-            'Classification requires finite real critical points.';
+        analysis.classification_message =   'Classification requires finite real critical points.';
 
         return;
 
@@ -86,8 +81,7 @@ function analysis = classify_critical_points(analysis, hessian_symbolic, vars)
 
         analysis.classification_status = 'failed';
 
-        analysis.classification_message = ...
-            'Critical point analysis was not successful.';
+        analysis.classification_message = 'Critical point analysis was not successful.';
 
         return;
 
@@ -102,8 +96,7 @@ function analysis = classify_critical_points(analysis, hessian_symbolic, vars)
 
         analysis.classification_status = 'not_applicable';
 
-        analysis.classification_message = ...
-            'No critical points are available for classification.';
+        analysis.classification_message = 'No critical points are available for classification.';
 
         return;
 
@@ -114,8 +107,7 @@ function analysis = classify_critical_points(analysis, hessian_symbolic, vars)
             ~isreal(critical_points) || ...
             any(~isfinite(critical_points(:)))
 
-        error('NewtonMethod:InvalidCriticalPoints', ...
-            'Critical points must be finite real numeric rows.');
+        error('NewtonMethod:InvalidCriticalPoints','Critical points must be finite real numeric rows.');
     end
 
 
@@ -152,8 +144,7 @@ function analysis = classify_critical_points(analysis, hessian_symbolic, vars)
                     ~isreal(hessian_numeric) || ...
                     any(~isfinite(hessian_numeric(:)))
 
-                error('NewtonMethod:InvalidEvaluatedHessian', ...
-                    'The evaluated Hessian is not finite and real.');
+                error('NewtonMethod:InvalidEvaluatedHessian',  'The evaluated Hessian is not finite and real.');
 
             end
 
@@ -174,22 +165,19 @@ function analysis = classify_critical_points(analysis, hessian_symbolic, vars)
 
                     classifications(k).type = 'local_minimum';
 
-                    classifications(k).message = ...
-                        'The point is a local minimum.';
+                    classifications(k).message =  'The point is a local minimum.';
 
                 elseif hessian_numeric(1, 1) < -classification_tolerance
 
                     classifications(k).type = 'local_maximum';
 
-                    classifications(k).message = ...
-                        'The point is a local maximum.';
+                    classifications(k).message = 'The point is a local maximum.';
 
                 else
 
                     classifications(k).type = 'inconclusive';
 
-                    classifications(k).message = ...
-                        'The Hessian test is numerically inconclusive.';
+                    classifications(k).message ='The Hessian test is numerically inconclusive.';
 
                 end
 
@@ -197,15 +185,13 @@ function analysis = classify_critical_points(analysis, hessian_symbolic, vars)
 
                 classifications(k).type = 'saddle_point';
 
-                classifications(k).message = ...
-                    'The point is a saddle point.';
+                classifications(k).message ='The point is a saddle point.';
 
             else
 
                 classifications(k).type = 'inconclusive';
 
-                classifications(k).message = ...
-                    'The Hessian determinant is numerically zero.';
+                classifications(k).message = 'The Hessian determinant is numerically zero.';
 
             end
 
@@ -233,22 +219,19 @@ function analysis = classify_critical_points(analysis, hessian_symbolic, vars)
 
         analysis.classification_status = 'success';
 
-        analysis.classification_message = ...
-            'All critical points were processed successfully.';
+        analysis.classification_message =  'All critical points were processed successfully.';
 
     elseif number_of_failures < number_of_points
 
         analysis.classification_status = 'partial';
 
-        analysis.classification_message = ...
-            'Some critical points could not be classified.';
+        analysis.classification_message = 'Some critical points could not be classified.';
 
     else
 
         analysis.classification_status = 'failed';
 
-        analysis.classification_message = ...
-            'None of the critical points could be classified.';
+        analysis.classification_message = 'None of the critical points could be classified.';
 
     end
 

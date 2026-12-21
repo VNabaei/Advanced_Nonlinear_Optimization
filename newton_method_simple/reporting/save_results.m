@@ -19,8 +19,7 @@ function saved_file = save_results(results, analysis, derivatives, metadata, out
     %% 1. Validate Number of Inputs
 
     if nargin ~= 5
-        error('SaveResults:InvalidNumberOfInputs', ...
-            'Exactly five input arguments are required.');
+        error('SaveResults:InvalidNumberOfInputs', 'Exactly five input arguments are required.');
     end
 
     %% 2. Validate Input Structures
@@ -40,8 +39,7 @@ function saved_file = save_results(results, analysis, derivatives, metadata, out
         if ~isstruct(current_structure) || ...
                 ~isscalar(current_structure)
 
-            error('SaveResults:InvalidInputStructure', ...
-                '%s must be a scalar structure.', current_name);
+            error('SaveResults:InvalidInputStructure', '%s must be a scalar structure.', current_name);
 
         end
 
@@ -51,15 +49,13 @@ function saved_file = save_results(results, analysis, derivatives, metadata, out
 
     if ~ischar(output_dir) || isempty(output_dir)
 
-        error('SaveResults:InvalidOutputDirectory', ...
-            'Output directory must be a non-empty character vector.');
+        error('SaveResults:InvalidOutputDirectory',  'Output directory must be a non-empty character vector.');
 
     end
 
     if ~exist(output_dir, 'dir')
 
-        error('SaveResults:DirectoryNotFound', ...
-            'Output directory does not exist: %s', output_dir);
+        error('SaveResults:DirectoryNotFound', 'Output directory does not exist: %s', output_dir);
 
     end
 
@@ -82,8 +78,7 @@ function saved_file = save_results(results, analysis, derivatives, metadata, out
 
     catch ME
 
-        error('SaveResults:FileSaveError', ...
-            'Failed to save results file: %s', ME.message);
+        error('SaveResults:FileSaveError','Failed to save results file: %s', ME.message);
 
     end
 
